@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 13 - Tabla de multiplicar</title>
+</head>
+<body>
+  <h1>Tabla de Multiplicar</h1>
+  <form method="POST">
+    <label>Ingrese un número: <input type="number" name="numero"></label>
+    <button type="submit">Mostrar</button>
+  </form>
+
+  <?php
+  if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $n = $_POST["numero"];
+    echo "<h2>Tabla del $n</h2>";
+    for ($i = 1; $i <= 10; $i++) {
+      echo "$n x $i = " . ($n * $i) . "<br>";
+    }
+  }
+  ?>
+</body>
+</html>
